@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraEstimate - Premium AI Website Cost Prediction Platform</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Calculate and predict your custom website pricing using our premium AI-powered estimation platform. Get detailed cost breakdowns, timeline analysis, and download professional PDF quotes instantly.">
+  <meta name="keywords" content="website cost calculator, pricing prediction, software cost estimation, development estimate, SaaS, Ecommerce, custom UI/UX">
+  <meta name="author" content="AuraEstimate Studio">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Third-party CDN Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  
+  <!-- Core Logic Scripts (Deferred) -->
+  <script src="pricing-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Ambient Luxury Cyber Background Glows -->
+  <div class="bg-glow-container" aria-hidden="true">
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Mobile Navigation Top Bar -->
+  <header class="mobile-top-bar" id="mobileTopBar">
+    <div class="pdf-logo-area">
+      <div class="pdf-logo-icon">AE</div>
+      <span class="pdf-logo-text" style="color:#fff;">AuraEstimate</span>
+    </div>
+    <button class="mobile-toggle-btn" id="mobileToggle" aria-label="Toggle Navigation Menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+    </button>
+  </header>
+
+  <div class="app-container">
+
+    <!-- Expandable Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <a href="#" class="sidebar-logo" aria-label="AuraEstimate logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="logo-text">AuraEstimate</span>
+        </a>
+        <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-view="homeView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="home"></i>
+            <span class="menu-item-text">Dashboard Home</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="calculatorView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="calculator"></i>
+            <span class="menu-item-text">Calculator Form</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="aiRecView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="sparkles"></i>
+            <span class="menu-item-text">AI Recommendations</span>
+            <span class="rec-badge-counter" id="recBadgeCounter" style="display:none; margin-left:auto; background:hsl(var(--secondary)); color:#000; font-size:0.65rem; font-weight:700; width:18px; height:18px; border-radius:50%; align-items:center; justify-content:center;">0</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="marketView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="bar-chart-3"></i>
+            <span class="menu-item-text">Market Comparison</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="reportsView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="file-text"></i>
+            <span class="menu-item-text">Proposal Quotes</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="logicView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="cpu"></i>
+            <span class="menu-item-text">Pricing Logic</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="aboutView">
+          <a class="menu-item-link" role="button">
+            <i data-lucide="info"></i>
+            <span class="menu-item-text">About & Maintenance</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="profile-avatar" aria-hidden="true">JD</div>
+        <div class="profile-info">
+          <span class="profile-name">Guest User</span>
+          <span class="profile-role">Product Architect</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content wrapper -->
+    <main class="main-wrapper" id="mainWrapper">
+
+      <!-- Dynamic Header & Telemetry Dashboard Metrics -->
+      <header class="dashboard-header">
+        <div class="header-title-container">
+          <h1 id="viewTitle">Cost Prediction Command Center</h1>
+          <p id="viewSubtitle">Real-time parameters monitoring & predictive modeling</p>
+        </div>
+      </header>
+
+      <!-- Telemetry Cards Row -->
+      <section class="dashboard-telemetry" aria-label="Real-time estimate telemetry">
+        <div class="glass telemetry-card">
+          <div class="telemetry-header">
+            <span>Project Cost</span>
+            <div class="telemetry-icon" aria-hidden="true"><i data-lucide="dollar-sign"></i></div>
+          </div>
+          <div class="telemetry-value" id="tickerPrice">$0</div>
+          <div class="telemetry-footer">
+            <span style="color:hsl(var(--success)); font-weight:600;">Live Calculation</span>
+            <span>updating now</span>
+          </div>
+        </div>
+
+        <div class="glass telemetry-card cyan">
+          <div class="telemetry-header">
+            <span>Complexity score</span>
+            <div class="telemetry-icon" aria-hidden="true"><i data-lucide="zap"></i></div>
+          </div>
+          <div class="telemetry-value" id="tickerComplexity">0%</div>
+          <div class="telemetry-footer">
+            <span>Architecture weight index</span>
+          </div>
+        </div>
+
+        <div class="glass telemetry-card pink">
+          <div class="telemetry-header">
+            <span>Est. Timeline</span>
+            <div class="telemetry-icon" aria-hidden="true"><i data-lucide="calendar"></i></div>
+          </div>
+          <div class="telemetry-value" id="tickerDuration">0 Weeks</div>
+          <div class="telemetry-footer">
+            <span>Deployment milestone duration</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 1: DASHBOARD HOME -->
+      <section class="view-section active" id="homeView" aria-label="Dashboard Overview">
+        <div class="home-grid">
+          <div class="glass recent-estimator-card">
+            <h2 style="font-size: 1.5rem; margin-bottom: 10px;">Cost Summary Matrix</h2>
+            <p style="color: hsl(var(--text-muted)); margin-bottom: 25px;">Summary specifications of your current workspace project parameters.</p>
+            
+            <div class="home-summary-meta">
+              <div class="meta-box">
+                <div class="meta-box-label">Price Estimate</div>
+                <div class="meta-box-val" id="dashHomePrice">$0</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-box-label">Total Scope Hours</div>
+                <div class="meta-box-val" id="dashHomeHours">0 hrs</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-box-label">Monthly Maintenance</div>
+                <div class="meta-box-val" id="dashHomeMaint">$0/mo</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-box-label">Overall Complexity</div>
+                <div class="meta-box-val" id="dashHomeComplexity">0% (Simple)</div>
+              </div>
+            </div>
+
+            <button class="dashboard-hero-btn" id="dashHomeEditBtn" onclick="document.querySelector('[data-view=\'calculatorView\']').click();">
+              <i data-lucide="sliders-horizontal"></i>
+              Configure Website Parameters
+            </button>
+          </div>
+
+          <div class="glass mini-log-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Parameter Telemetry Log</h3>
+            <p style="color: hsl(var(--text-muted)); font-size: 0.75rem;">Real-time parameter changes feed</p>
+            <ul class="change-log-list">
+              <li class="change-log-item" style="color: hsl(var(--text-muted)); text-align: center; justify-content: center;">No edits recorded yet.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DYNAMIC CALCULATOR FORM -->
+      <section class="view-section" id="calculatorView" aria-label="Website Requirements Form">
+        <form id="calculatorForm" onsubmit="event.preventDefault();">
+          <div class="calculator-grid">
+            
+            <div class="calculator-sections-container">
+
+              <!-- Section 1: Basic Information -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">01</span>
+                  <h2>Basic Information</h2>
+                </legend>
+                <div class="form-group-grid" style="margin-bottom: 20px;">
+                  <div class="form-group">
+                    <label class="input-label" for="webName">Website Name</label>
+                    <input type="text" class="input-field" id="webName" name="webName" value="Apex Portal" placeholder="Enter site name">
+                  </div>
+                  <div class="form-group">
+                    <label class="input-label" for="industry">Industry Type</label>
+                    <select class="input-field" id="industry" name="industry">
+                      <option value="tech">Technology / Software</option>
+                      <option value="retail">Retail / Commerce</option>
+                      <option value="edu">Education / Academia</option>
+                      <option value="med">Healthcare / Medical</option>
+                      <option value="prop">Real Estate / Housing</option>
+                      <option value="fin">Fintech / Banking</option>
+                      <option value="ent">Entertainment / Media</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group-grid">
+                  <div class="form-group">
+                    <label class="input-label" for="purpose">Website Purpose</label>
+                    <select class="input-field" id="purpose" name="purpose">
+                      <option value="portfolio">Portfolio (Static showcase)</option>
+                      <option value="blog">Blog / Editorial Portal</option>
+                      <option value="business" selected>Business Website (Standard)</option>
+                      <option value="saas">SaaS Dashboard / Application</option>
+                      <option value="ecommerce">E-commerce Platform</option>
+                      <option value="educational">Educational System (LMS)</option>
+                      <option value="healthcare">Healthcare Booking System</option>
+                      <option value="realestate">Real Estate Listings Portal</option>
+                      <option value="finance">Secure Financial Portal</option>
+                      <option value="socialnetwork">Social Network App</option>
+                      <option value="marketplace">Multi-Vendor Marketplace</option>
+                      <option value="jobportal">Job Board / Recruitment Hub</option>
+                      <option value="streaming">Media Streaming Platform</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="input-label" for="country">Target Region / Rate Scale</label>
+                    <select class="input-field" id="country" name="country">
+                      <option value="us" selected>United States / Canada ($120/hr)</option>
+                      <option value="uk">United Kingdom (£100/hr)</option>
+                      <option value="eu">Western Europe (€90/hr)</option>
+                      <option value="ee">Eastern Europe ($60/hr)</option>
+                      <option value="in">India / South Asia ($35/hr)</option>
+                      <option value="au">Australia / NZ (A$110/hr)</option>
+                      <option value="latam">Latin America ($50/hr)</option>
+                      <option value="other">Rest of the World ($55/hr)</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Section 2: Website Size -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">02</span>
+                  <h2>Website Size</h2>
+                </legend>
+                <div class="range-slider-container">
+                  <label class="input-label" for="size" style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                    <span>Scale Range Size</span>
+                    <span style="color:hsl(var(--secondary)); font-weight:700;" id="pageRangeDisplay">5-10 Pages</span>
+                  </label>
+                  <input type="range" class="range-slider" id="size" name="size" min="0" max="5" value="1" step="1">
+                  <div class="slider-labels-grid">
+                    <span class="slider-label-option">1-5</span>
+                    <span class="slider-label-option active">5-10</span>
+                    <span class="slider-label-option">10-25</span>
+                    <span class="slider-label-option">25-50</span>
+                    <span class="slider-label-option">50-100</span>
+                    <span class="slider-label-option">100+</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Section 3: Design Complexity -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">03</span>
+                  <h2>Design Complexity & Fidelity</h2>
+                </legend>
+                <div class="radio-cards-grid">
+                  <label class="radio-card">
+                    <input type="radio" name="design" value="template">
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Basic Template</span>
+                      <span class="radio-card-desc">Standard themed scaffolding</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="design" value="customized" checked>
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Customized</span>
+                      <span class="radio-card-desc">Themed build with custom graphics</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="design" value="premium">
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Premium</span>
+                      <span class="radio-card-desc">Original tailored layout structures</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="design" value="luxury">
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Luxury Brand</span>
+                      <span class="radio-card-desc">Artistic custom high-fidelity visuals</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="design" value="custom">
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Fully Custom</span>
+                      <span class="radio-card-desc">Bespoke dynamic UI/UX design sprints</span>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 4: Responsive Design -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">04</span>
+                  <h2>Viewport Responsiveness</h2>
+                </legend>
+                <div class="radio-cards-grid">
+                  <label class="radio-card">
+                    <input type="radio" name="responsive" value="desktop">
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Desktop Only</span>
+                      <span class="radio-card-desc">Optimized for monitors only</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="responsive" value="mobile" checked>
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Desktop + Mobile</span>
+                      <span class="radio-card-desc">Fluid layout on smart phones</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="responsive" value="tablet">
+                    <div class="radio-card-content">
+                      <span class="radio-card-title">Desktop + Mobile + Tablet</span>
+                      <span class="radio-card-desc">Maximum viewport configurations</span>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 5: Authentication Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">05</span>
+                  <h2>Authentication System</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="login">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">User Login System</span>
+                        <span class="checkbox-card-price">+$200 (8h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="signup">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">User Sign Up</span>
+                        <span class="checkbox-card-price">+$200 (8h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="otp">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">OTP Mobile Verification</span>
+                        <span class="checkbox-card-price">+$400 (16h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="social">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Social Auth Logins</span>
+                        <span class="checkbox-card-price">+$350 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="mfa">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">MFA / 2FA Cryptography</span>
+                        <span class="checkbox-card-price">+$600 (22h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="recovery">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Password Recovery</span>
+                        <span class="checkbox-card-price">+$200 (6h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 6: User Management -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">06</span>
+                  <h2>User Profile & Roles</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="profiles">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Custom User Profiles</span>
+                        <span class="checkbox-card-price">+$300 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="user_dashboard">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">User Analytics Board</span>
+                        <span class="checkbox-card-price">+$500 (18h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Role-Based Access (RBAC)</span>
+                        <span class="checkbox-card-price">+$600 (20h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="permissions">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Granular Permissions</span>
+                        <span class="checkbox-card-price">+$450 (15h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="activity">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Activity Logs Audit</span>
+                        <span class="checkbox-card-price">+$350 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 7: E-commerce Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">07</span>
+                  <h2>E-commerce Store Modules</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="listings">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Product listings</span>
+                        <span class="checkbox-card-price">+$400 (14h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="categories">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Multi-level Categories</span>
+                        <span class="checkbox-card-price">+$250 (8h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="filters">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Faceted Search Filters</span>
+                        <span class="checkbox-card-price">+$450 (16h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="wishlist">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Shopping Wishlist</span>
+                        <span class="checkbox-card-price">+$200 (6h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="cart">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Persistent Shopping Cart</span>
+                        <span class="checkbox-card-price">+$300 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="checkout">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Secure Checkout Flow</span>
+                        <span class="checkbox-card-price">+$600 (20h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="coupons">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Coupons & Discounts</span>
+                        <span class="checkbox-card-price">+$400 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="inventory">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Stock Inventory Management</span>
+                        <span class="checkbox-card-price">+$800 (25h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="tracking">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Order Tracking Suite</span>
+                        <span class="checkbox-card-price">+$500 (16h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="vendor">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Multi-Vendor Marketplace</span>
+                        <span class="checkbox-card-price">+$1500 (45h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="subscriptions">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Billing Subscriptions</span>
+                        <span class="checkbox-card-price">+$950 (30h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 8: Payment Integration -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">08</span>
+                  <h2>Payment Processor Integration</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="stripe">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Stripe Payments API</span>
+                        <span class="checkbox-card-price">+$400 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="paypal">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">PayPal Standard Checkout</span>
+                        <span class="checkbox-card-price">+$350 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="razorpay">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Razorpay API SDK</span>
+                        <span class="checkbox-card-price">+$350 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="payu">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">PayU Merchant API</span>
+                        <span class="checkbox-card-price">+$350 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="cashfree">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Cashfree Payouts</span>
+                        <span class="checkbox-card-price">+$350 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="multiple">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Multi-Gateway Config</span>
+                        <span class="checkbox-card-price">+$1000 (30h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 9: AI Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">09</span>
+                  <h2>Advanced AI Automation Core</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="chatbot">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Conversational Chatbot</span>
+                        <span class="checkbox-card-price">+$1200 (35h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="recommendation">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">AI Recommendation Engine</span>
+                        <span class="checkbox-card-price">+$1500 (40h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="aisearch">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">AI Semantic Smart Search</span>
+                        <span class="checkbox-card-price">+$900 (25h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="contentgen">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">AI Automated Writer</span>
+                        <span class="checkbox-card-price">+$1100 (30h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="imagegen">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">AI Generative Graphic Customizer</span>
+                        <span class="checkbox-card-price">+$1300 (35h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="aianalytics">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Predictive AI Analytics board</span>
+                        <span class="checkbox-card-price">+$1400 (40h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="aisupport">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">AI Client Support Agent</span>
+                        <span class="checkbox-card-price">+$1200 (32h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 10: Admin Panel Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">10</span>
+                  <h2>Admin Management Control</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_dashboard">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Full Management Dashboard</span>
+                        <span class="checkbox-card-price">+$600 (18h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_analytics">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Real-time Metrics Reports</span>
+                        <span class="checkbox-card-price">+$800 (24h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_reports">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Automated Sales Export PDF</span>
+                        <span class="checkbox-card-price">+$500 (15h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_cms">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Content Editor (CMS)</span>
+                        <span class="checkbox-card-price">+$700 (20h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_usermgmt">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">User Roles Control Panel</span>
+                        <span class="checkbox-card-price">+$500 (15h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_prodmgmt">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Product Catalog Admin</span>
+                        <span class="checkbox-card-price">+$600 (18h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="admin_logs">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Audit Action Logs</span>
+                        <span class="checkbox-card-price">+$400 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 11: SEO Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">11</span>
+                  <h2>SEO Optimization Modules</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="technical">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Technical SEO Setup</span>
+                        <span class="checkbox-card-price">+$300 (8h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="onpage">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">On-Page Audit Engine</span>
+                        <span class="checkbox-card-price">+$250 (6h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="blogseo">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">SEO Keywords Assistant</span>
+                        <span class="checkbox-card-price">+$200 (6h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="schema">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Schema Structured Data</span>
+                        <span class="checkbox-card-price">+$250 (8h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="sitemap">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">XML Sitemap Auto-Update</span>
+                        <span class="checkbox-card-price">+$150 (4h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="seoanalytics">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Search Console API Link</span>
+                        <span class="checkbox-card-price">+$350 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 12: Security Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">12</span>
+                  <h2>Enterprise Cybersecurity Systems</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="ssl">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Premium SSL Config</span>
+                        <span class="checkbox-card-price">+$150 (4h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="firewall">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Cloudflare WAF Firewall</span>
+                        <span class="checkbox-card-price">+$400 (10h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="ddos">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">DDoS Mitigation Scanners</span>
+                        <span class="checkbox-card-price">+$550 (14h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="encryption">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">AES-256 DB Cryptography</span>
+                        <span class="checkbox-card-price">+$800 (20h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="monitoring">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">24/7 Security Scanners</span>
+                        <span class="checkbox-card-price">+$500 (15h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="auditlogs">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Compliance Cyber Logs</span>
+                        <span class="checkbox-card-price">+$400 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Section 13: API Integrations -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">13</span>
+                  <h2>API Core Integrations</h2>
+                </legend>
+                <div class="tag-input-wrapper">
+                  <label class="input-label" for="customApiName">Add Custom APIs</label>
+                  <div class="tag-adder-row">
+                    <select class="input-field" id="customApiPreset" aria-label="Select Preset API">
+                      <option value="">-- Choose API Preset --</option>
+                    </select>
+                    <input type="text" class="input-field" id="customApiName" placeholder="Enter API Name (e.g. Twilio API)">
+                    <button type="button" id="addApiBtn">
+                      Add Tag
+                    </button>
+                  </div>
+                  <div class="tags-display-area" id="apiTagsContainer">
+                    <!-- Dynamic tag elements will print here -->
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Section 14: Third-Party Integrations -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">14</span>
+                  <h2>Third-Party Connections</h2>
+                </legend>
+                <div class="tag-input-wrapper">
+                  <label class="input-label" for="customIntName">Add Custom Modules</label>
+                  <div class="tag-adder-row">
+                    <input type="text" class="input-field" id="customIntName" placeholder="Integration Name (e.g. Zoho CRM)">
+                    <select class="input-field" id="customIntComplexity" aria-label="Select Integration Complexity">
+                      <option value="low">Low Complexity (+$200)</option>
+                      <option value="medium" selected>Medium Complexity (+$500)</option>
+                      <option value="high">High Complexity (+$1,200)</option>
+                    </select>
+                    <button type="button" id="addIntegrationBtn">
+                      Integrate
+                    </button>
+                  </div>
+                  <div class="tags-display-area" id="integrationTagsContainer">
+                    <!-- Dynamic integration tag elements will print here -->
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Section 15: Advanced Features -->
+              <fieldset class="glass calc-section-card">
+                <legend class="section-head">
+                  <span class="section-number">15</span>
+                  <h2>Advanced Technical Features</h2>
+                </legend>
+                <div class="checkbox-cards-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="multilang">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Multi-Language Translate</span>
+                        <span class="checkbox-card-price">+$600 (18h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="multicurrency">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Multi-Currency Converter</span>
+                        <span class="checkbox-card-price">+$450 (12h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="livechat">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Instant Websocket Chat</span>
+                        <span class="checkbox-card-price">+$500 (14h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="streaming">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">HD Video CDN Hosting</span>
+                        <span class="checkbox-card-price">+$1800 (50h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="booking">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Booking Scheduling Matrix</span>
+                        <span class="checkbox-card-price">+$1100 (30h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="appointment">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Calendar Scheduler</span>
+                        <span class="checkbox-card-price">+$900 (24h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="lms">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">LMS Course Framework</span>
+                        <span class="checkbox-card-price">+$2200 (60h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="membership">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Gated Subscription Vault</span>
+                        <span class="checkbox-card-price">+$1000 (28h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="forum">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Nested Thread Forums</span>
+                        <span class="checkbox-card-price">+$950 (26h)</span>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="social">
+                    <div class="checkbox-card-content">
+                      <span class="checkbox-custom-indicator"><i data-lucide="check"></i></span>
+                      <div class="checkbox-card-details">
+                        <span class="checkbox-card-title">Friendships Timelines</span>
+                        <span class="checkbox-card-price">+$1400 (40h)</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </fieldset>
+
+            </div>
+
+            <!-- Sticky Right Sidebar summary cards -->
+            <div class="sticky-summary-sidebar">
+              <div class="glass summary-sidebar-card">
+                <span class="calc-sidebar-header">Price Estimate</span>
+                <div class="sidebar-cost-total" id="sideTotalText">$0</div>
+                <div class="sidebar-cost-breakdown-mini">
+                  <li>
+                    <span>UX Design & Assets</span>
+                    <span class="val" id="sideSubtotalDesign">$0</span>
+                  </li>
+                  <li>
+                    <span>Core Development</span>
+                    <span class="val" id="sideSubtotalDev">$0</span>
+                  </li>
+                  <li>
+                    <span>QA & Core Audits</span>
+                    <span class="val" id="sideSubtotalTest">$0</span>
+                  </li>
+                  <li>
+                    <span>Maintenance estimate</span>
+                    <span class="val" id="sideSubtotalMaint">$0</span>
+                  </li>
+                </div>
+                
+                <span class="calc-sidebar-header">Scope Complexity</span>
+                <div class="val-text" id="sideComplexityCat" style="font-weight:700; margin-bottom:8px;">Simple</div>
+                <div class="tier-bar-progress-bg" style="margin-bottom:20px;">
+                  <div class="tier-bar-progress-fg" id="sideComplexityProgress" style="width: 0%"></div>
+                </div>
+
+                <button type="button" class="action-btn primary" onclick="document.querySelector('[data-view=\'reportsView\']').click();">
+                  <i data-lucide="file-check"></i>
+                  Assemble Proposal
+                </button>
+              </div>
+
+              <!-- Inline Change telemetry logger panel -->
+              <div class="glass mini-log-card" style="max-height: 400px;">
+                <h3 style="font-size: 0.95rem; margin-bottom: 4px;">Telemetry change log</h3>
+                <p style="color: hsl(var(--text-muted)); font-size: 0.75rem;">Recalculations feed log</p>
+                <ul class="change-log-list" style="max-height: 250px;">
+                  <li class="change-log-item" style="color: hsl(var(--text-muted)); text-align: center; justify-content: center;">No edits recorded yet.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW 3: AI FEATURE RECOMMENDATIONS -->
+      <section class="view-section" id="aiRecView" aria-label="AI Recommendations Dashboard">
+        <div class="ai-recommendations-grid">
+          <div class="ai-recommendation-list" id="aiRecList">
+            <!-- Recommendations will populate dynamically -->
+          </div>
+          
+          <div class="glass" style="padding: 24px;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 12px; display:flex; align-items:center; gap:8px;">
+              <i data-lucide="sparkles" style="color:hsl(var(--secondary));"></i>
+              Smart Scope Advisor
+            </h3>
+            <p style="font-size: 0.85rem; color: hsl(var(--text-muted)); line-height: 1.6; margin-bottom: 15px;">
+              Our AI Recommendation System models the choices against standard enterprise structures. Click recommendations on the left to balance code features and deployment structures.
+            </p>
+            <div style="background: rgba(255,255,255,0.015); border: 1px dashed rgba(255,255,255,0.1); border-radius:8px; padding:15px; font-size:0.8rem; color:hsl(var(--text-muted));">
+              <strong>Tip:</strong> Matching standard packages reduces production bug counts and maintains compliant security frameworks.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MARKET COST COMPARISON -->
+      <section class="view-section" id="marketView" aria-label="Market Price Comparison Dashboard">
+        <div class="market-grid">
+          
+          <div class="glass market-chart-card">
+            <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Market Pricing Comparison</h2>
+            <p style="color: hsl(var(--text-muted)); font-size: 0.85rem;">Heuristic estimates mapped against freelancers, agencies, and enterprise builders.</p>
+            
+            <div class="chart-canvas-container">
+              <canvas id="marketChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="market-stat-cards">
+            
+            <!-- Price Progress Bars comparative list -->
+            <div class="glass" style="padding: 24px;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 20px;">Rates Comparative Index</h3>
+              
+              <div class="market-tier-bar" style="margin-bottom: 15px;">
+                <div class="tier-bar-header">
+                  <span class="tier-bar-name">Freelancer (Low)</span>
+                  <span class="tier-bar-val" id="barValFreelance">$0</span>
+                </div>
+                <div class="tier-bar-progress-bg">
+                  <div class="tier-bar-progress-fg" id="barFreelance" style="width: 25%"></div>
+                </div>
+              </div>
+
+              <div class="market-tier-bar" style="margin-bottom: 15px; border-color: hsla(var(--primary), 0.3);">
+                <div class="tier-bar-header">
+                  <span class="tier-bar-name" style="color:hsl(var(--primary)); font-weight:700;">Your Estimate</span>
+                  <span class="tier-bar-val" id="barValEstimate" style="color:hsl(var(--primary)); font-weight:700;">$0</span>
+                </div>
+                <div class="tier-bar-progress-bg">
+                  <div class="tier-bar-progress-fg" id="barEstimate" style="width: 45%; background: hsl(var(--primary))"></div>
+                </div>
+              </div>
+
+              <div class="market-tier-bar" style="margin-bottom: 15px;">
+                <div class="tier-bar-header">
+                  <span class="tier-bar-name">Small Tech Agency</span>
+                  <span class="tier-bar-val" id="barValSmall">$0</span>
+                </div>
+                <div class="tier-bar-progress-bg">
+                  <div class="tier-bar-progress-fg" id="barSmallAgency" style="width: 60%"></div>
+                </div>
+              </div>
+
+              <div class="market-tier-bar" style="margin-bottom: 15px;">
+                <div class="tier-bar-header">
+                  <span class="tier-bar-name">Premium Digital Studio</span>
+                  <span class="tier-bar-val" id="barValPremium">$0</span>
+                </div>
+                <div class="tier-bar-progress-bg">
+                  <div class="tier-bar-progress-fg" id="barPremiumAgency" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div class="market-tier-bar" style="margin-bottom: 15px;">
+                <div class="tier-bar-header">
+                  <span class="tier-bar-name">Global Enterprise Corp</span>
+                  <span class="tier-bar-val" id="barValEnterprise">$0</span>
+                </div>
+                <div class="tier-bar-progress-bg">
+                  <div class="tier-bar-progress-fg" id="barEnterprise" style="width: 100%"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="glass" style="padding:24px; text-align:center; display:flex; flex-direction:column; gap:10px;">
+              <h4 style="font-size:0.85rem; color:hsl(var(--text-muted)); text-transform:uppercase;">Overall Market Average</h4>
+              <div style="font-size:1.8rem; font-family:var(--font-heading); font-weight:800; color:#fff;" id="marketValAvg">$0</div>
+              <p style="font-size:0.75rem; color:hsl(var(--text-muted));">Calculated mid-scale values for identical functional specifications.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 5: QUOTATION & REPORT GENERATION -->
+      <section class="view-section" id="reportsView" aria-label="PDF Proposal Exporter">
+        <div class="proposal-grid">
+          
+          <!-- Printable paper preview area -->
+          <div class="glass proposal-preview-card" style="padding: 10px; background: #070d19; border: 1px solid rgba(255,255,255,0.05);">
+            <div class="printable-proposal-wrapper" id="proposalPreviewArea">
+              
+              <div class="proposal-pdf-header">
+                <div class="pdf-logo-area">
+                  <div class="pdf-logo-icon">AE</div>
+                  <span class="pdf-logo-text">AuraEstimate Studio</span>
+                </div>
+                <div class="pdf-meta-box">
+                  <h3>Project Quotation Proposal</h3>
+                  <div>Estimate ID: <strong id="pdfDocId">QT-000000</strong></div>
+                  <div>Date: <strong id="pdfDocDate">May 31, 2026</strong></div>
+                </div>
+              </div>
+
+              <div class="proposal-pdf-grid">
+                <div class="pdf-client-details">
+                  <h4>Prepared For</h4>
+                  <p><strong style="font-size: 1.05rem;" id="pdfProjName">Apex Portal Development</strong></p>
+                  <p>Client Project Representative</p>
+                </div>
+                <div class="pdf-vendor-details">
+                  <h4>Specifications Presets</h4>
+                  <p>Purpose: <span id="pdfSpecPurpose" style="font-weight:600;">SaaS Platform</span></p>
+                  <p>Page Scope: <span id="pdfSpecPages" style="font-weight:600;">5-10 Pages</span></p>
+                  <p>Billing Region: <span id="pdfSpecRegion" style="font-weight:600;">United States</span></p>
+                </div>
+              </div>
+
+              <!-- Main pricing numbers banner -->
+              <div class="proposal-pdf-summary-headline">
+                <div class="pdf-headline-box">
+                  <div class="pdf-headline-label">Total Cost</div>
+                  <div class="pdf-headline-val cost" id="pdfSumPrice">$0</div>
+                </div>
+                <div class="pdf-headline-box">
+                  <div class="pdf-headline-label">Estimated Delivery</div>
+                  <div class="pdf-headline-val" id="pdfSumWeeks">0 Weeks</div>
+                </div>
+                <div class="pdf-headline-box">
+                  <div class="pdf-headline-label">Scope Effort</div>
+                  <div class="pdf-headline-val" id="pdfSumHours">0 Hours</div>
+                </div>
+              </div>
+
+              <!-- Table line items layout -->
+              <table class="proposal-pdf-table">
+                <thead>
+                  <tr>
+                    <th>Milestone Category</th>
+                    <th>Technical Deliverables Scope Summary</th>
+                    <th style="text-align:right;">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody id="pdfTableBody">
+                  <!-- Row inputs inserted dynamically via app.js -->
+                </tbody>
+              </table>
+
+              <div class="pdf-notes-section">
+                <h5>Proposal Terms & Compliance Specifications</h5>
+                <p>
+                  This estimate is compiled by the AuraEstimate analytical heuristics model based on specifications provided. Costs reflect global region multipliers and standard QA weights. Custom API costs assume native REST endpoints integration. Standard maintenance costs are calculated separately.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="report-export-options">
+            <div class="glass" style="padding: 24px;">
+              <h3 style="font-size: 1.1rem; margin-bottom: 15px;">Export Quotation</h3>
+              <p style="font-size: 0.85rem; color: hsl(var(--text-muted)); line-height: 1.5; margin-bottom: 25px;">
+                Download your custom project proposal. The proposal contains milestone breakdowns and detailed regional pricing scales.
+              </p>
+              
+              <div class="export-btn-group">
+                <button type="button" class="action-btn primary" id="downloadPdfBtn">
+                  <i data-lucide="download"></i>
+                  Download PDF Quote
+                </button>
+                <button type="button" class="action-btn secondary" id="downloadCsvBtn">
+                  <i data-lucide="file-spreadsheet"></i>
+                  Export Excel CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="glass" style="padding: 24px;">
+              <h4 style="font-size: 0.9rem; margin-bottom: 10px;">Estimate ID Lookup</h4>
+              <div style="font-family: monospace; font-size: 0.8rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); padding: 10px; border-radius: 6px; text-align: center; color: hsl(var(--secondary));">
+                #AURA-EST-2026-99A82B
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 6: PRICING LOGIC EXPLANATIONS -->
+      <section class="view-section" id="logicView" aria-label="Pricing Engine Formulas">
+        <div class="logic-grid">
+          
+          <div class="glass logic-card">
+            <h3>Website Purpose Presets (Base Costs)</h3>
+            <div class="logic-table-wrapper">
+              <table class="logic-table">
+                <thead>
+                  <tr>
+                    <th>Purpose Type</th>
+                    <th>Base Design + Scaffolding Cost</th>
+                    <th>Base Developer Hours</th>
+                    <th>Complexity Weight Index</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="primary-text">Portfolio Website</td>
+                    <td class="val-text">$500</td>
+                    <td class="muted-text">20 hrs</td>
+                    <td class="muted-text">5 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">Blog or Publishing</td>
+                    <td class="val-text">$750</td>
+                    <td class="muted-text">30 hrs</td>
+                    <td class="muted-text">8 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">Corporate / Business</td>
+                    <td class="val-text">$1,200</td>
+                    <td class="muted-text">45 hrs</td>
+                    <td class="muted-text">12 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">E-commerce Platform</td>
+                    <td class="val-text">$2,500</td>
+                    <td class="muted-text">90 hrs</td>
+                    <td class="muted-text">20 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">SaaS Application Portal</td>
+                    <td class="val-text">$3,000</td>
+                    <td class="muted-text">120 hrs</td>
+                    <td class="muted-text">25 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">Multi-Vendor Marketplace</td>
+                    <td class="val-text">$4,500</td>
+                    <td class="muted-text">180 hrs</td>
+                    <td class="muted-text">35 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">Media Streaming Platform</td>
+                    <td class="val-text">$5,000</td>
+                    <td class="muted-text">200 hrs</td>
+                    <td class="muted-text">40 points</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass logic-card">
+            <h3>Size Multipliers (Pages Scale)</h3>
+            <div class="logic-table-wrapper">
+              <table class="logic-table">
+                <thead>
+                  <tr>
+                    <th>Page Scale</th>
+                    <th>Effort Multiplier Factor</th>
+                    <th>Complexity Addition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="primary-text">1 - 5 Pages</td>
+                    <td class="val-text">1.0x</td>
+                    <td class="muted-text">+2 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">5 - 10 Pages</td>
+                    <td class="val-text">1.25x</td>
+                    <td class="muted-text">+5 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">10 - 25 Pages</td>
+                    <td class="val-text">1.55x</td>
+                    <td class="muted-text">+10 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">25 - 50 Pages</td>
+                    <td class="val-text">1.95x</td>
+                    <td class="muted-text">+15 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">50 - 100 Pages</td>
+                    <td class="val-text">2.50x</td>
+                    <td class="muted-text">+25 points</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">100+ Pages</td>
+                    <td class="val-text">3.80x</td>
+                    <td class="muted-text">+40 points</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass logic-card">
+            <h3>Complexity Multipliers</h3>
+            <div class="logic-table-wrapper">
+              <table class="logic-table">
+                <thead>
+                  <tr>
+                    <th>Complexity Category</th>
+                    <th>Accumulated Points Threshold</th>
+                    <th>Markup Multiplier Factor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="primary-text" style="color:hsl(var(--success));">Simple Scope</td>
+                    <td class="muted-text">0 - 20 points</td>
+                    <td class="val-text">1.00x multiplier</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">Moderate Scope</td>
+                    <td class="muted-text">21 - 40 points</td>
+                    <td class="val-text">1.15x multiplier</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text">Advanced Scope</td>
+                    <td class="muted-text">41 - 60 points</td>
+                    <td class="val-text">1.35x multiplier</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text" style="color:hsl(var(--primary));">Professional Scope</td>
+                    <td class="muted-text">61 - 80 points</td>
+                    <td class="val-text">1.60x multiplier</td>
+                  </tr>
+                  <tr>
+                    <td class="primary-text" style="color:hsl(var(--accent));">Enterprise Scope</td>
+                    <td class="muted-text">81 - 100 points</td>
+                    <td class="val-text">2.00x multiplier</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 7: ABOUT & MAINTENANCE -->
+      <section class="view-section" id="aboutView" aria-label="About and Software Maintenance Estimator">
+        <div class="about-card glass">
+          <div class="about-logo-wrapper">
+            <div class="about-logo-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h2>AuraEstimate Platform</h2>
+            <p style="font-size:0.85rem; color:hsl(var(--text-muted)); margin-top:5px;">Version 1.1.0 - Premium Architecture Estimation SaaS</p>
+          </div>
+
+          <div class="about-content">
+            <p>
+              AuraEstimate is a luxury cyber-professional estimation tool modeled to calculate and compile development costs for web applications. The software maps visual design scope, functional modules, and security compliance parameters to forecast timelines and costs using real industry coefficients.
+            </p>
+
+            <h3>Monthly Software Maintenance Estimator</h3>
+            <p style="font-size: 0.85rem;">
+              Calculates post-deployment running costs including security licenses, servers, database back-ups, and bug sweeps.
+            </p>
+
+            <!-- Maintenance intervals costs displays -->
+            <div class="maintenance-periods-grid">
+              <div class="maintenance-period-box">
+                <div class="maint-period-label">Monthly Maintenance</div>
+                <div class="maint-period-val" id="maintMo">$0</div>
+                <div class="maint-period-breakdown">Includes server, SSL renewal check, and basic backups.</div>
+              </div>
+              <div class="maintenance-period-box">
+                <div class="maint-period-label">Yearly Maintenance</div>
+                <div class="maint-period-val" id="maintYr">$0</div>
+                <div class="maint-period-breakdown">Includes monthly list + software update check. (12 months)</div>
+              </div>
+              <div class="maintenance-period-box">
+                <div class="maint-period-label">3-Year Plan Cost</div>
+                <div class="maint-period-val accent" id="maint3Yr">$0</div>
+                <div class="maint-period-breakdown">Long-term hosting package with full database version updates.</div>
+              </div>
+            </div>
+
+            <h3>Interactive Engine Technologies</h3>
+            <div class="about-tech-badges">
+              <span class="tech-badge">HTML5 Semantics</span>
+              <span class="tech-badge">CSS Grid & Flexbox</span>
+              <span class="tech-badge">Vanilla ES6+ Modules</span>
+              <span class="tech-badge">Chart.js Visualizer</span>
+              <span class="tech-badge">html2pdf Proposal Engine</span>
+              <span class="tech-badge">Lucide SVG Vectors</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
